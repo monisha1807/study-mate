@@ -1,0 +1,55 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8" />
+  <title>StudyMate — PDF Q&A (Granite)</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    body{font-family:Inter,system-ui,Arial;margin:24px;background:#f6f8fb;color:#0b1220}
+    .card{max-width:900px;margin:0 auto;padding:18px;border-radius:10px;background:white;box-shadow:0 6px 20px rgba(10,10,20,0.06)}
+    input, button, textarea{font-size:14px;padding:8px;border-radius:6px;border:1px solid #ddd;width:100%;box-sizing:border-box}
+    .row{display:flex;gap:8px}
+    .small{font-size:13px;color:#666}
+    .btn{background:#0b6cff;color:white;border:none;padding:10px 12px;border-radius:8px;cursor:pointer}
+    .muted{color:#666}
+    pre{white-space:pre-wrap;background:#f2f4f8;padding:10px;border-radius:6px}
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h2>StudyMate — Ask questions from a PDF (Granite)</h2>
+    <div class="small">Upload a PDF, the server indexes it, then ask questions based on the PDF.</div>
+
+    <hr/>
+    <div>
+      <label><strong>Upload PDF</strong></label><br/>
+      <input type="file" id="pdfFile" accept="application/pdf" />
+      <div style="height:8px"></div>
+      <button id="uploadBtn" class="btn">Upload & Index PDF</button>
+      <div id="uploadStatus" class="muted" style="margin-top:8px"></div>
+    </div>
+
+    <hr/>
+    <div id="qaSection" hidden>
+      <label><strong>Question</strong></label>
+      <input type="text" id="questionInput" placeholder="Type a question about the uploaded document..." />
+      <div style="height:8px"></div>
+      <div class="row">
+        <button id="askBtn" class="btn" style="flex:1">Ask</button>
+        <button id="clearBtn" class="btn" style="background:#666" >Clear</button>
+      </div>
+
+      <div style="height:12px"></div>
+      <div>
+        <strong>Answer</strong>
+        <div id="answerBox"><pre id="answerText">No answer yet.</pre></div>
+        <div style="height:8px"></div>
+        <strong>Retrieved passages (debug)</strong>
+        <div id="retrieved"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/main.js"></script>
+</body>
+</html>

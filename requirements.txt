@@ -1,0 +1,8 @@
+flask
+flask-cors
+python-dotenv
+PyMuPDF
+sentence-transformers
+faiss-cpu
+requests
+werkzeug
